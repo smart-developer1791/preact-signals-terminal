@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-terminal-bg text-gray-200 font-mono antialiased overflow-hidden;
+  }
+}
+
+/* Custom scrollbar for terminal look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-terminal-panel;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-terminal-border rounded-full;
+}
+
+.flash-up {
+  animation: flashGreen 0.3s ease-out;
+}
+.flash-down {
+  animation: flashRed 0.3s ease-out;
+}
+
+@keyframes flashGreen {
+  0% { background-color: rgba(16, 185, 129, 0.4); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flashRed {
+  0% { background-color: rgba(239, 68, 68, 0.4); }
+  100% { background-color: transparent; }
+}
